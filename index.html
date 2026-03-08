@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Pro | Next-Gen Student OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;       /* Indigo */
+            --secondary: #a855f7;     /* Purple */
+            --dark: #020617;          /* Midnight */
+            --card-bg: rgba(15, 23, 42, 0.4);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--dark); color: white; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 8%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo i { color: var(--primary); }
+        .btn-nav { background: var(--primary); color: white; padding: 12px 24px; border-radius: 14px; font-weight: 700; text-decoration: none; transition: 0.3s; }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 220px 10% 120px; text-align: center;
+            background: radial-gradient(circle at top, rgba(99, 102, 241, 0.15), transparent 60%);
+        }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -2px; }
+        .hero h1 span { background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.2rem; color: var(--text-dim); max-width: 650px; margin: 0 auto 40px; }
+
+        /* --- Zig-Zag Feature Sections --- */
+        .feature-container { padding: 100px 10%; }
+        
+        .feature-row { 
+            display: flex; align-items: center; gap: 80px; margin-bottom: 150px; 
+            opacity: 0; transform: translateY(30px); transition: 0.8s ease-out;
+        }
+        .feature-row.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Alternating layout: every second row is reversed */
+        .feature-row:nth-child(even) { flex-direction: row-reverse; }
+
+        .feature-image { 
+            flex: 1; position: relative; border-radius: 30px; 
+            overflow: hidden; border: 1px solid var(--border);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .feature-image img { width: 100%; display: block; transition: 0.5s; }
+        .feature-image:hover img { transform: scale(1.05); }
+
+        .feature-text { flex: 1; }
+        .feature-text .icon-box { 
+            width: 50px; height: 50px; background: rgba(99, 102, 241, 0.1); 
+            border-radius: 12px; display: flex; align-items: center; 
+            justify-content: center; color: var(--primary); font-size: 22px; margin-bottom: 20px;
+        }
+        .feature-text h2 { font-size: 32px; font-weight: 800; margin-bottom: 20px; letter-spacing: -1px; }
+        .feature-text p { color: var(--text-dim); font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; }
+        
+        .feature-list { list-style: none; }
+        .feature-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: #e2e8f0; font-weight: 600; font-size: 15px; }
+        .feature-list li i { color: var(--primary); font-size: 14px; }
+
+        /* --- Footer --- */
+        footer { padding: 100px 10% 50px; text-align: center; border-top: 1px solid var(--border); }
+        .footer-cta { margin-bottom: 60px; }
+        .btn-main { padding: 18px 40px; background: var(--primary); color: white; border-radius: 16px; font-weight: 800; text-decoration: none; display: inline-block; transition: 0.3s; }
+        .btn-main:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4); }
+
+        @media (max-width: 900px) {
+            .feature-row, .feature-row:nth-child(even) { flex-direction: column; gap: 40px; text-align: center; }
+            .feature-text .icon-box { margin: 0 auto 20px; }
+            .feature-list li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <nav>
+        <div class="logo" onclick="location.href='index.html'"><i class="fas fa-rocket"></i> EduFlow Pro</div>
+        <div id="auth-nav">
+            <a href="login.html" class="btn-nav">Sign In</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Your Entire Student Life,<br><span>Perfectly Organized.</span></h1>
+        <p>The ultimate productivity dashboard that combines academic management with financial intelligence. Built for the modern achiever.</p>
+    </header>
+	
+
+    <div class="feature-container">
+        
+        <div class="feature-row visible">
+            <div class="feature-image">
+                <img src="https://images.pexels.com/photos/3826678/pexels-photo-3826678.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Study Tracker">
+            </div>
+            <div class="feature-text">
+                <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
+                <h2>Smart Academic Manager</h2>
+                <p>Stay ahead of your coursework with our intuitive study tracker. We help you balance your lectures, assignments, and exams without the stress.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Course Progress Visualization</li>
+                    <li><i class="fas fa-check-circle"></i> Integrated Pomodoro Timer</li>
+                    <li><i class="fas fa-check-circle"></i> Automated Deadline Alerts</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature-row visible">
+            <div class="feature-image">
+                <img src="https://images.pexels.com/photos/4386442/pexels-photo-4386442.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Finance Tracking">
+            </div>
+            <div class="feature-text">
+                <div class="icon-box"><i class="fas fa-wallet"></i></div>
+                <h2>Financial Intelligence</h2>
+                <p>Managing pocket money shouldn't be hard. Categorize your daily expenses and save for your future goals with our sleek finance module.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Daily Expense Categorization</li>
+                    <li><i class="fas fa-check-circle"></i> Monthly Budget Planning</li>
+                    <li><i class="fas fa-check-circle"></i> Spending Habit Analytics</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feature-row visible">
+            <div class="feature-image">
+                <img src="https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Goal Setting">
+            </div>
+            <div class="feature-text">
+                <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+                <h2>Goal Oriented Focus</h2>
+                <p>Turn your long-term dreams into small, daily habits. Track your consistency and celebrate your wins as you hit every milestone.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Milestone Progress Bars</li>
+                    <li><i class="fas fa-check-circle"></i> Habit Consistency Tracking</li>
+                    <li><i class="fas fa-check-circle"></i> Reward System Integration</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-cta">
+            <h2>Ready to transform your life?</h2>
+            <p style="margin: 15px 0 30px; color: var(--text-dim);">Join thousands of students already winning with EduFlow Pro.</p>
+            <a href="login.html" class="btn-main">Get Started For Free</a>
+        </div>
+        <p style="color: var(--text-dim); font-size: 14px;">&copy; 2026 EduFlow Pro. The Future of Productivity.</p>
+    </footer>
+
+    <script>
+        // Simple session check for Nav
+        window.addEventListener("load", () => {
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            if (currentUser) {
+                document.getElementById("auth-nav").innerHTML = `<a href="dashboard.html" class="btn-nav">Dashboard</a>`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | EduFlow Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --bg: #070b14;
+            --sidebar: #0f172a;
+            --card: rgba(30, 41, 59, 0.4);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: white; display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- Sidebar Integration --- */
+       .sidebar { width: 260px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 30px 20px; display: flex; flex-direction: column; flex-shrink: 0; }
+       .logo { font-size: 24px; font-weight: 800; margin-bottom: 40px; text-decoration: none; color: white; }
+       .logo span { color: var(--primary); }
+       .nav-item { display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--text-dim); text-decoration: none; border-radius: 14px; margin-bottom: 8px; transition: 0.3s; }
+       .nav-item.active,.nav-item:hover { background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+
+        /* --- Content Area --- */
+       .main { flex: 1; overflow-y: auto; padding: 60px 10%; scroll-behavior: smooth; }
+        
+       .policy-header { margin-bottom: 50px; border-bottom: 1px solid var(--border); padding-bottom: 30px; }
+       .policy-header h1 { font-size: 42px; font-weight: 800; margin-bottom: 10px; }
+       .policy-header p { color: var(--primary); font-weight: 600; font-size: 14px; }
+
+       .section { margin-bottom: 40px; background: var(--card); padding: 35px; border-radius: 24px; border: 1px solid var(--border); backdrop-filter: blur(10px); }
+       .section h2 { font-size: 22px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+       .section h2 i { color: var(--primary); }
+       .section p { color: var(--text-dim); line-height: 1.8; margin-bottom: 15px; font-size: 15px; }
+        
+       .list-item { display: flex; gap: 10px; margin-bottom: 10px; color: var(--text-dim); font-size: 14px; }
+       .list-item i { color: var(--primary); font-size: 12px; margin-top: 5px; }
+
+        /* Custom Scrollbar */
+       .main::-webkit-scrollbar { width: 6px; }
+       .main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+       .footer-note { text-align: center; margin-top: 50px; color: var(--text-dim); font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    
+
+    <main class="main">
+        <div class="policy-header">
+            <h1>Privacy & Policy</h1>
+            <p>Last Updated: March 04, 2026</p>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-info-circle"></i> Introduction</h2>
+            <p>Welcome to EduFlow Pro. We prioritize your privacy and data security above all. This policy outlines how we collect, use, and safeguard your information, allowing you to focus on your studies and finances with complete peace of mind.</p>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-database"></i> Information We Collect</h2>
+            <p>We gather only the information required to deliver an enhanced ‘Student Operating System’ experience tailored for you.</p>
+            <div class="list-item"><i class="fas fa-circle"></i> <span><b>Account Data:</b> Your name, email address, and university information, which are required at the time of signup.</span></div>
+            <div class="list-item"><i class="fas fa-circle"></i> <span><b>Financial Data:</b> The expenses you log and the savings goals you set.</span></div>
+            <div class="list-item"><i class="fas fa-circle"></i> <span><b>Academic Data:</b> The study hours, subjects, and files you store in your Study Vault.</span></div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-user-shield"></i> Data Protection & Security</h2>
+            <p>EduFlow Pro employs industry-leading security protocols to ensure your data remains fully protected:</p>
+            <div class="list-item"><i class="fas fa-lock"></i> <span><b>Encryption:</b> EduFlow Pro implements industry-leading security protocols to keep your data safe and protected.</span></div>
+            <div class="list-item"><i class="fas fa-user-secret"></i> <span><b>No Selling:</b> Your personal data is never shared or sold to third parties for marketing. Your privacy is our priority.</span></div>
+            <div class="list-item"><i class="fas fa-robot"></i> <span><b>AI Ethics:</b> Our AI algorithms are designed to provide insights that boost your productivity, never to invade your privacy.</span></div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-file-contract"></i> Terms of Service</h2>
+            <p>By using this platform, you acknowledge and agree to abide by the following rules:</p>
+            <div class="list-item"><i class="fas fa-check-double"></i> <span>Users are solely responsible for keeping their login details secure.</span></div>
+            <div class="list-item"><i class="fas fa-check-double"></i> <span>Use the platform exclusively for academic activities and personal productivity.</span></div>
+            <div class="list-item"><i class="fas fa-check-double"></i> <span>EduFlow Pro may temporarily suspend the service at any time for maintenance purposes.</span></div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-headset"></i> Contact Privacy Team</h2>
+            <p>For any questions about your privacy or data, please reach out to our support team:</p>
+            <p style="color: var(--primary); font-weight: 700;">Email: MITUgroup@eduflow.pro</p>
+        </div>
+
+        <div class="footer-note">
+            <p>&copy; 2026 EduFlow Pro Ecosystem. Built for Excellence. Seamless. Integrated. Empowered.</p>
+        </div>
+    </main>
+
+</body>
+</html>

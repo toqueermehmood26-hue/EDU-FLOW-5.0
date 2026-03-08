@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow Pro | Reset Password</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+    /* Theme Consistent Palette */
+    --primary: #6366f1;       /* Indigo */
+    --secondary: #a855f7;     /* Violet */
+    --bg-dark: #020617;      /* Deep Midnight Black */
+    --glass: rgba(15, 23, 42, 0.4);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+body {
+    background-color: var(--bg-dark);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    /* Background subtle glow */
+    background-image: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05), transparent 80%);
+}
+
+.orb {
+    position: absolute; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 70%);
+    z-index: -1; border-radius: 50%; filter: blur(60px);
+    animation: pulse 8s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: translate(-10%, -10%) scale(1); }
+    to { transform: translate(10%, 10%) scale(1.1); }
+}
+
+.auth-wrapper {
+    width: 450px;
+    background: var(--glass);
+    backdrop-filter: blur(30px);
+    border: 1px solid var(--border);
+    border-radius: 35px;
+    padding: 50px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    text-align: center;
+    transition: 0.4s;
+}
+
+.icon-circle {
+    width: 75px; height: 75px;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 22px; /* Changed to Squircle for modern look */
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 25px; 
+    color: var(--primary); 
+    font-size: 32px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+h3 { font-size: 26px; margin-bottom: 12px; font-weight: 800; letter-spacing: -0.5px; }
+p { color: #94a3b8; font-size: 14px; margin-bottom: 30px; line-height: 1.6; }
+
+.input-group { position: relative; margin-bottom: 22px; text-align: left; }
+.input-group i { 
+    position: absolute; left: 18px; top: 50%; 
+    transform: translateY(-50%); color: #64748b; 
+    transition: 0.3s;
+}
+
+input {
+    width: 100%; padding: 16px 15px 16px 52px; 
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border); border-radius: 16px; 
+    color: white; transition: 0.3s;
+    font-size: 15px;
+}
+input:focus { 
+    border-color: var(--primary); 
+    background: rgba(255,255,255,0.08); 
+    outline: none; 
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+}
+input:focus + i { color: var(--primary); }
+
+.btn-submit {
+    width: 100%; padding: 18px; 
+    background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+    color: white;
+    border: none; border-radius: 16px; 
+    font-weight: 800; font-size: 16px; 
+    cursor: pointer; transition: 0.4s;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+}
+.btn-submit:hover { 
+    transform: translateY(-3px); 
+    filter: brightness(1.1);
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5); 
+}
+
+.back-link { 
+    margin-top: 25px; display: inline-block; 
+    color: var(--primary); text-decoration: none; 
+    font-size: 14px; font-weight: 700; 
+    transition: 0.3s;
+}
+.back-link:hover { color: var(--secondary); transform: translateX(-3px); }
+
+/* Success Message State */
+#success-state { display: none; }
+#success-state i { color: #10b981; font-size: 50px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="orb"></div>
+
+    <div class="auth-wrapper" id="request-state">
+        <div class="icon-circle"><i class="fas fa-key"></i></div>
+        <h3>Forgot Password?</h3>
+        <p>No worries, it happens! Enter your registered email and we'll send you recovery instructions.</p>
+
+        <form onsubmit="handleReset(event)">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="reset-email" placeholder="Email Address" required>
+            </div>
+            <button type="submit" class="btn-submit">Send Reset Link</button>
+        </form>
+
+        <a href="login.html" class="back-link">← Back to Login</a>
+    </div>
+
+    <div class="auth-wrapper" id="success-state">
+        <div class="icon-circle" style="color: #4ade80; background: rgba(74, 222, 128, 0.1);"><i class="fas fa-check-circle"></i></div>
+        <h3>Check Your Email</h3>
+        <p>We've sent a 15-minute expiring reset link to your inbox. Please follow the link to create a new password.</p>
+        
+        <button class="btn-submit" onclick="location.reload()">Resend Email</button>
+        <a href="login.html" class="back-link">Back to Login</a>
+    </div>
+
+    <script>
+        function handleReset(e) {
+            e.preventDefault();
+            // Simulate API Call
+            document.getElementById('request-state').style.display = 'none';
+            document.getElementById('success-state').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
